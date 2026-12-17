@@ -1,8 +1,10 @@
 # 共契 · 卡美洛
 
-共契是一个小组共同决策工具。房主建房发邀请，成员先独立写下想法，结束收集后一起看公开意见，再核对候选、独立评价并确认同一版本。没有谈拢时可以保存未达成记录。AI 根据公开内容生成候选或整理分歧，最终结果由成员确认。
+**《共契·卡美洛》是为参加华硕 A+ 青年 Creator Lab 黑客松开发的小组决策工具。**
 
-[体验卡美洛公网 Demo](https://gongqi-dev-d9grxerai94b966a1-1522916601.tcloudbaseapp.com/camelot-preview/index.html?entrance=1)
+房主建房发邀请，成员先独立写下想法，结束收集后一起看公开意见，再核对候选、独立评价并确认同一版本。没有谈拢时可以保存未达成记录。AI 根据公开内容生成候选或整理分歧，最终结果由成员确认。
+
+**归档于 2026-12-17**　原腾讯云演示环境已停服。请按下文使用自己的环境构建和运行。
 
 ## 项目结构
 
@@ -43,6 +45,16 @@ flowchart LR
 
 ## 素材与许可
 
-本仓库包含程序化 3D、项目 SVG 和附有 OFL 文本的显示字体。魔法门厅、宫殿、席位背景和开场视频的再分发权待确认，仓库暂缺这些资源。需要完整视觉效果时，可把自有授权的 gate.png、council.png、seat.png、entry.mp4 放到 apps/web/public/camelot/。公网 Demo 可体验现有视觉版本。
+本仓库包含程序化 3D、项目 SVG 和附有 OFL 文本的显示字体。魔法门厅、宫殿、席位背景和开场视频的再分发权待确认，仓库暂缺这些资源。需要完整视觉效果时，可把自有授权的 gate.png、council.png、seat.png、entry.mp4 放到 apps/web/public/camelot/。
 
 项目自研代码采用 [MIT 许可证](LICENSE)。依赖与字体各自遵循上游许可。字体授权文本见 [OFL](apps/web/public/camelot/Noto-Serif-SC-OFL.txt)。
+
+## 恢复和测试范围
+
+本分支保留可公开的前端、规则、契约、云函数、数据库迁移和锁文件，并补入双用户浏览器用例。构建和三组单元测试可在不连接原环境时运行。数据库迁移只定义结构和逻辑，历史房间数据需要单独备份。
+
+浏览器用例位于 `tests/e2e/v15-web-partial-flow.spec.ts`，使用本地开发夹具身份。请先准备隔离的测试数据库和 Edge 浏览器，设置 GQ_TEST_DATABASE_URL、GQ_WEB_FIXTURE=1 并运行 npm run dev 启动本地夹具，按需设置 GQ_E2E_BASE_URL 和 GQ_E2E_SCREENSHOT_DIR，再执行以下命令。不要连接生产数据库。
+
+    npx playwright test tests/e2e/v15-web-partial-flow.spec.ts --workers=1
+
+开发夹具身份仅适用于本地测试。重新部署时请配置独立认证、访问策略和新的服务端密钥。
